@@ -1,0 +1,121 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* sample Project1 table with the columns the script reads */
+5          libname Arun_kum ".";
+NOTE: Libref ARUN_KUM was successfully assigned as follows:
+      Engine:        PARQUET
+      Physical Name: /tmp/work/r_aa5d593db62941379a4c63b294f65e9c
+6          data Arun_kum.Project1;
+7            input id Sex :$6. Gender :$6. Income Homeval Amount Return;
+8            datalines;
+33         ;
+34         run;
+
+NOTE: The data set ARUN_KUM.PROJECT1 has 24 observations and 7 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+35
+36         *SAS terminolgy ;
+37         *data set=SAS Table;
+38         *Variable (var) =columns;
+39         *observation(obs)=rows;
+40         * data values (val)=intersectional between Rows and Column;
+41
+42         proc contents data=Arun_kum.Project1;
+43         run;
+NOTE: PROCEDURE CONTENTS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+44
+45
+46         proc print data=Arun_kum.Project1;
+47         proc print;run;
+
+NOTE: There were 24 observations read from the data set ARUN_KUM.PROJECT1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+
+NOTE: There were 24 observations read from the data set ARUN_KUM.PROJECT1.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+48
+49         PROC MEANS DATA= Arun_kum.Project1;
+50         RUN;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+51
+52         *Missing Values;
+53         PROC MEANS DATA= Arun_kum.Project1 N NMISS MIN MEAN MEDIAN STD MAX MAXDEC=2;
+54         RUN;
+NOTE: PROCEDURE MEANS used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+55
+56
+57
+58
+59         proc sgplot data=Arun_kum.Project1;
+60             vbox Amount;
+61         run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.08 seconds
+      
+
+62
+63
+64         proc sgplot data = Arun_kum.Project1;
+65         histogram INCOME;
+66         density HOMEVAL;
+67         run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+68         quit;
+69
+70
+71         /* Proc univariate */
+72         *for continues(numeric) data columns;
+73         *Note: proc means  gives u very simple summary statistics but proc univariate gives u
+74         complete statitstivcs;
+75
+76         Proc univariate data=Arun_kum.Project1;
+77          var AMOUNT;
+78         run;
+NOTE: PROCEDURE UNIVARIATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+79
+80         TITLE "UNIVARIATE DESCRIPTIVE ANALYSIS:SEX";
+81         PROC FREQ DATA=Arun_kum.Project1;
+82         TABLE SEX;
+83         RUN;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+

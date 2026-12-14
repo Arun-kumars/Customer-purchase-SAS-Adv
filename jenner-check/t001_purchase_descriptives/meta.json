@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_purchase_descriptives",
+  "source_file": "Customer purchase SAS Adv.sas",
+  "source_blob_sha": "f5bf4016dee08251a62db0fe7f36d40d96a09b93",
+  "source_commit": "52b54adce0808ce41cd10e7e9724d040b95d85dc",
+  "notes": "Descriptive-statistics section (CONTENTS, PRINT, MEANS, SGPLOT vbox/histogram, UNIVARIATE, FREQ) run on a 24-row mock Arun_kum.Project1 table; statements unchanged, later sections omitted."
+}

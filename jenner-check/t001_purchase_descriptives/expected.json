@@ -1,0 +1,19 @@
+{
+  "_captured_at": "2026-12-14T21:23:15.082428Z",
+  "_captured_run_id": "r_aa5d593db62941379a4c63b294f65e9c",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set ARUN_KUM.PROJECT1 has 24 observations",
+    "NOTE: PROCEDURE UNIVARIATE used",
+    "NOTE: PROCEDURE FREQ used"
+  ],
+  "log_does_not_contain": [
+    "ERROR:",
+    "[JENNER-ERROR"
+  ],
+  "diagnostics": {
+    "parse_warnings": [],
+    "runtime_warnings": []
+  }
+}
